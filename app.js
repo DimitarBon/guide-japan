@@ -26,13 +26,18 @@ const BG = {
   '📅 Dates':'📅 Дати','📍 Address':'📍 Адрес','📞 Phone':'📞 Телефон','🕒 Times':'🕒 Часове','🔖 Booking':'🔖 Резервация','ℹ️ Extra':'ℹ️ Допълнително','🚆 How':'🚆 Как','🧳 Luggage':'🧳 Багаж',
   'Ticks are saved only in this browser.':'Отметките се пазят само в този браузър.','Info':'Инфо','Tap a section to open it.':'Докосни раздел, за да го отвориш.',
   'Basics':'Основни','Restaurant':'Ресторант','Shops and temples':'Магазини и храмове','Getting around':'Придвижване','Stays and luggage':'Хотели и багаж',  'Japan in general':'Япония като цяло','Tokyo':'Tokyo','Kyoto, Himeji and Uji':'Kyoto, Himeji и Uji','Yoshino':'Yoshino','Osaka and Nara':'Osaka и Nara','🔊 plays the phrase, 🐢 plays it slowly.':'🔊 пуска фразата, 🐢 я пуска бавно.',
+  'Access key':'Ключ за достъп','Remember on this phone':'Запомни на този телефон','Unlock':'Отключи','Unlocking…':'Отключване…',
+  'Too many wrong tries. Try again in':'Твърде много грешни опити. Опитай пак след','Wrong key, or the data could not be loaded.':'Грешен ключ или данните не се заредиха.',
+  'Enter the access key to see the trip expenses.':'Въведи ключа, за да видиш разходите.','📋 Plan':'📋 План','Journal':'Дневник','📖 Journal':'📖 Дневник',
+  'The journal is private. Enter the access key to read it.':'Дневникът е личен. Въведи ключа, за да го прочетеш.','No journal for this day yet.':'Още няма дневник за този ден.',
+  '❌ Not visited from the plan':'❌ Непосетени от плана','Not visited':'Не сме ходили','The full journal is in Bulgarian: switch to БГ.':'Целият дневник е на български: превключи на БГ.',
   'Days':'Дни','Places':'Места','10–23 Nov · Tokyo · Kyoto · Yoshino · Osaka':'10–23 ноември · Tokyo · Kyoto · Yoshino · Osaka'
 };
 let lang = 'en';
 try { if (localStorage.getItem('jp-lang') === 'bg') lang = 'bg'; } catch {}
 const L = s => (lang === 'bg' && BG[s]) || s;
 let STATUS, INC;
-const TAB_LABELS = { days: 'Days', places: 'Places', bookings: 'Bookings', info: 'Info', expenses: 'Expenses' };
+const TAB_LABELS = { days: 'Days', places: 'Places', info: 'Info', expenses: 'Expenses' };
 function applyLang() {
   document.documentElement.lang = lang;
   STATUS = {
@@ -227,13 +232,88 @@ function chipBg(d, colors, strong) {
   const w = 100 / c.length;
   return `linear-gradient(90deg,${c.map((x, k) => `${x} ${k * w}% ${(k + 1) * w}%`).join(',')})`;
 }
+// ---------- Journal (encrypted, see Private data): per day, keyed by the day file (d03 …) ----------
+let dayMode = null;   // 'plan' or 'journal'; journal by default when a key is saved
+const mdInline = t => esc(t)
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => `<a class="map" href="${u}" target="_blank" rel="noopener">${a === 'Map' ? L('Map ↗') : a}</a>`)
+  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+const stars = r => {
+  const n = parseInt(r, 10);
+  if (!(n >= 0 && n <= 5)) return `<span class="jrate">⭐ ${esc(r)}</span>`;
+  const rest = String(r).replace(/^\s*\d\s*\/\s*5\s*,?\s*/, '');
+  return `<span class="jrate"><span class="jstars">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span> ${n}/5${rest ? ` <span class="muted">· ${esc(rest)}</span>` : ''}</span>`;
+};
+// "Name (description · P2 · [Map](…))" → bold name, muted rest
+function jHead(e) {
+  const h = e.head, k = h.indexOf(' (');
+  const name = k > 0 ? h.slice(0, k) : h, rest = k > 0 ? h.slice(k + 1) : '';
+  const nameHtml = e.code ? `<button class="place" data-code="${esc(e.code)}">${esc(e.code)} <b>${mdInline(name)}</b></button>` : `<b>${mdInline(name)}</b>`;
+  return `${e.extra ? '<span class="badge opt">➕</span> ' : ''}${nameHtml}${rest ? ` <span class="muted small">${mdInline(rest)}</span>` : ''}`;
+}
+function journalHtml(d, j) {
+  const bg = lang === 'bg';
+  const meta = (j.meta || []).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' · ');
+  const entries = j.entries.map(e => `<div class="card jentry">
+      <h3>${jHead(e)}</h3>
+      ${bg ? e.body.map(p => `<p>${mdInline(p)}</p>`).join('') : ''}
+      ${e.rating ? `<p>${stars(e.rating)}</p>` : ''}</div>`).join('');
+  const missed = j.missed?.length ? `<div class="card"><h3>${L('❌ Not visited from the plan')}</h3><ul class="jmissed">${j.missed.map(m => {
+      const c = m.text.indexOf('): ');
+      const head = c > 0 ? m.text.slice(0, c + 1) : m.text, why = c > 0 ? m.text.slice(c + 3) : '';
+      return `<li>${m.code ? `<button class="place" data-code="${esc(m.code)}">${esc(m.code)}</button> ` : ''}${mdInline(head)}${bg && why ? ` <span class="muted">— ${mdInline(why)}</span>` : ''}</li>`;
+    }).join('')}</ul></div>` : '';
+  return `<div class="card"><h2>📖 ${esc(d.chip)} · ${esc(d.label)} · ${esc(bg ? j.title : (j.title_en || j.title))}</h2>
+      ${meta ? `<p class="muted">${meta}</p>` : ''}
+      ${j.en ? `<p class="why">${esc(j.en)}</p>` : ''}
+      ${!bg ? `<p class="muted small">${L('The full journal is in Bulgarian: switch to БГ.')}</p>` : ''}
+      ${bg ? (j.intro || []).map(p => `<p>${mdInline(p)}</p>`).join('') : ''}</div>${entries}${missed}`;
+}
+// Journal lines for a place sheet: rating per day, or why it was skipped
+async function placeJournal(code) {
+  if (!journal) return '';
+  const trip = await load('data/trip.json');
+  const out = [];
+  for (const d of trip?.days || []) {
+    const j = journal[d.file];
+    if (!j) continue;
+    j.entries.filter(e => e.code === code).forEach(e =>
+      out.push(`<li><a class="daylink" data-goday="${esc(d.chip)}" data-jmode="1">${esc(d.chip)}</a> ${e.rating ? stars(e.rating) : '✔️'}</li>`));
+    j.missed.filter(m => m.code === code).forEach(m => {
+      const c = m.text.indexOf('): ');
+      out.push(`<li><a class="daylink" data-goday="${esc(d.chip)}" data-jmode="1">${esc(d.chip)}</a> ❌ ${L('Not visited')}${lang === 'bg' && c > 0 ? ' — ' + mdInline(m.text.slice(c + 3)) : ''}</li>`);
+    });
+  }
+  return out.length ? `<h3>${L('📖 Journal')}</h3><ul class="jplace">${out.join('')}</ul>` : '';
+}
 async function renderDays(keepScroll) {
   const trip = await load('data/trip.json');
   const days = trip?.days || [];
   if (currentDay === null) currentDay = todayIndex(days);
+  if (dayMode === null) {
+    let saved = null;
+    try { saved = localStorage.getItem(VAULT_KEY) || sessionStorage.getItem(VAULT_KEY); } catch {}
+    dayMode = saved || vaultKey ? 'journal' : 'plan';
+  }
   const chips = days.map((d, i) =>
     `<button class="chip${i === currentDay ? ' on' : ''}" data-day="${i}" style="background:${chipBg(d, trip.colors, i === currentDay)}"><b>${esc(d.chip)}</b>${esc(d.label)}</button>`).join('');
+  const toggle = `<div class="seg daymode"><button data-mode="plan" class="${dayMode === 'plan' ? 'on' : ''}">${L('📋 Plan')}</button><button data-mode="journal" class="${dayMode === 'journal' ? 'on' : ''}">${vaultKey ? '📖' : '🔒'} ${L('Journal')}</button></div>`;
   const d = days[currentDay];
+  const wire = () => {
+    view.querySelectorAll('.chip').forEach(b =>
+      b.addEventListener('click', () => { currentDay = +b.dataset.day; renderDays(); }));
+    view.querySelectorAll('.daymode button').forEach(b =>
+      b.addEventListener('click', () => { dayMode = b.dataset.mode; renderDays(true); }));
+    if (!keepScroll) view.querySelector('.chip.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  };
+  if (dayMode === 'journal') {
+    if (!vaultKey) { view.innerHTML = `<div class="chips">${chips}</div>${toggle}${placeholder(L('Unlocking…'))}`; await tryAutoUnlock(); }
+    if (currentTab !== 'days' || dayMode !== 'journal') return;
+    view.innerHTML = `<div class="chips">${chips}</div>${toggle}<div id="jbody"></div>`;
+    const jb = $('#jbody');
+    if (!vaultKey) vaultForm(jb, L('Journal'), L('The journal is private. Enter the access key to read it.'), () => renderDays(true));
+    else jb.innerHTML = journal?.[d?.file] ? journalHtml(d, journal[d.file]) : placeholder(L('No journal for this day yet.'));
+    return wire();
+  }
   const data = d ? await load(`data/days/${d.file}.json`) : null;
   let body = placeholder('This day is added in step 6');
   if (data) {
@@ -246,11 +326,9 @@ async function renderDays(keepScroll) {
   } else if (d) {
     body = `<div class="card"><h2>${esc(d.chip)} · ${esc(d.label)}</h2><p class="muted">${esc(d.base)}</p></div>` + body;
   }
-  view.innerHTML = `<div class="chips">${chips}</div>${body}`;
+  view.innerHTML = `<div class="chips">${chips}</div>${toggle}${body}`;
   view.querySelector('.routebtn')?.addEventListener('click', () => showRouteMap(d, data));
-  view.querySelectorAll('.chip').forEach(b =>
-    b.addEventListener('click', () => { currentDay = +b.dataset.day; renderDays(); }));
-  if (!keepScroll) view.querySelector('.chip.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  wire();
   if (focusPlace) {   // jump from the Places list: scroll to the stop and highlight it
     const el = view.querySelector(`.stop[data-place="${focusPlace}"]`) ||
       [...view.querySelectorAll('.stop [data-code]')].find(b => b.dataset.code === focusPlace)?.closest('.stop');
@@ -301,6 +379,7 @@ async function placeHtml(code, p) {
     ${r ? sec(L('🚶 How to walk it'), `<p><b>${L('Enter:')}</b> ${esc(r.enter)}</p><ol>${r.walk.map(w => `<li>${esc(w)}</li>`).join('')}</ol><p><b>${L('Exit:')}</b> ${esc(r.exit)}</p>`) : ''}
     ${sec(L('🧠 Facts'), list(p.facts))}
     ${sec(L('💡 Tips'), list(p.tips))}
+    ${await placeJournal(code)}
     ${p.trivia?.length ? sec(L('🧠 Trivia'), await triviaList(p.trivia)) : ''}
     ${p.pending ? `<p class="muted"><i>${esc(p.pending)}</i></p>` : ''}
     ${p.verified ? `<p class="muted small">${L('Checked')} ${esc(p.verified)}. ${L('Verify before going.')}</p>` : ''}`;
@@ -489,6 +568,7 @@ document.addEventListener('click', async e => {
     const trip = await load('data/trip.json');
     currentDay = trip.days.findIndex(d => d.chip === g.dataset.goday);
     focusPlace = g.dataset.code || null;
+    if (g.dataset.jmode) dayMode = 'journal'; else if (focusPlace) dayMode = 'plan';
     closeModal();
     if (location.hash === '#days') renderDays(); else location.hash = 'days';
   }
@@ -609,47 +689,81 @@ async function renderPrint() {
   $('#doprint')?.addEventListener('click', () => { try { window.print(); } catch {} });
 }
 
-// ---------- Expenses (#expenses): the data is encrypted (AES-GCM, key from the password via PBKDF2) and decrypted only in this browser ----------
-const EXP_KEY = 'jp-exp-pw';
-let expData = null;
+// ---------- Private data (expenses, journal): encrypted with AES-GCM, key from the access key via PBKDF2 ----------
+// Decrypted only in this browser. One key opens both files. After 5 wrong tries the form waits 30 s, doubling each time (max 1 h).
+const VAULT_KEY = 'jp-vault-key', VAULT_FAIL = 'jp-vault-fail';
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function decryptExpenses(pw) {
-  const f = await fetchJson('data/expenses.enc.json');
+const normKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const keyCache = {};
+let vaultKey = null, expData = null, journal = null;
+async function decryptFile(path, k) {
+  const f = await fetchJson(path);
   if (!f) throw new Error('missing');
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(f.salt), iterations: f.iter, hash: 'SHA-256' },
-    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(f.iv) }, key, b64(f.ct));
+  const ck = f.salt + ':' + f.iter + ':' + k;
+  if (!keyCache[ck]) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(k), 'PBKDF2', false, ['deriveKey']);
+    keyCache[ck] = crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(f.salt), iterations: f.iter, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  }
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(f.iv) }, await keyCache[ck], b64(f.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
-const eur = n => (n < 0 ? '−€' : '€') + Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-function expLock(msg) {
-  view.innerHTML = `<div class="card"><h2>🔒 Expenses</h2><p class="muted">Enter the password to see the trip expenses.</p>
-    <form id="expForm" class="expform"><input type="password" id="expPw" autocomplete="current-password" placeholder="Password" required>
-    <label class="check"><input type="checkbox" id="expRem"> <span>Remember on this phone</span></label>
-    <button class="btn" type="submit">Unlock</button>${msg ? `<p class="experr">${esc(msg)}</p>` : ''}</form></div>`;
-  $('#expForm').addEventListener('submit', async e => {
+async function openVault(raw) {
+  const k = normKey(raw);
+  const [e, j] = await Promise.all([decryptFile('data/expenses.enc.json', k), decryptFile('data/journal.enc.json', k)]);
+  vaultKey = k; expData = e; journal = j;
+}
+const failState = () => { try { return JSON.parse(localStorage.getItem(VAULT_FAIL) || '{}'); } catch { return {}; } };
+const waitLeft = () => Math.max(0, Math.ceil(((failState().until || 0) - Date.now()) / 1000));
+function noteFail() {
+  const f = failState(); f.n = (f.n || 0) + 1;
+  if (f.n >= 5) f.until = Date.now() + Math.min(3600, 30 * 2 ** (f.n - 5)) * 1000;
+  try { localStorage.setItem(VAULT_FAIL, JSON.stringify(f)); } catch {}
+}
+// Opens the vault from a key saved on this phone (Remember) or in this tab's session
+async function tryAutoUnlock() {
+  if (vaultKey) return true;
+  let saved = null;
+  try { saved = localStorage.getItem(VAULT_KEY) || sessionStorage.getItem(VAULT_KEY); } catch {}
+  if (!saved) return false;
+  try { await openVault(saved); return true; }
+  catch { try { localStorage.removeItem(VAULT_KEY); sessionStorage.removeItem(VAULT_KEY); } catch {} return false; }
+}
+function lockVault() {
+  vaultKey = expData = journal = null;
+  try { localStorage.removeItem(VAULT_KEY); sessionStorage.removeItem(VAULT_KEY); } catch {}
+}
+const fmtWait = s => s >= 60 ? `${Math.ceil(s / 60)} min` : `${s} s`;
+// The unlock form, drawn into el; onOk runs after a correct key
+function vaultForm(el, title, text, onOk, msg) {
+  const w = waitLeft();
+  el.innerHTML = `<div class="card"><h2>🔒 ${esc(title)}</h2><p class="muted">${esc(text)}</p>
+    <form class="expform vaultform"><input type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="${L('Access key')}" required ${w ? 'disabled' : ''}>
+    <label class="check"><input type="checkbox" class="rem"> <span>${L('Remember on this phone')}</span></label>
+    <button class="btn" type="submit" ${w ? 'disabled' : ''}>${L('Unlock')}</button>
+    ${w ? `<p class="experr">${L('Too many wrong tries. Try again in')} ${fmtWait(w)}.</p>` : msg ? `<p class="experr">${esc(msg)}</p>` : ''}</form></div>`;
+  if (w) { setTimeout(() => { if (el.isConnected && !vaultKey) vaultForm(el, title, text, onOk); }, Math.min(w, 60) * 1000); return; }
+  const form = el.querySelector('form');
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const pw = $('#expPw').value, rem = $('#expRem').checked;
-    view.querySelector('.btn').textContent = 'Unlocking…';
+    if (waitLeft()) return vaultForm(el, title, text, onOk);
+    const raw = form.querySelector('input[type=password]').value, rem = form.querySelector('.rem').checked;
+    form.querySelector('.btn').textContent = L('Unlocking…');
     try {
-      expData = await decryptExpenses(pw);
-      if (rem) { try { localStorage.setItem(EXP_KEY, pw); } catch {} }
-      renderExpenses();
-    } catch { expLock('Wrong password, or the data could not be loaded.'); }
+      await openVault(raw);
+      try { localStorage.removeItem(VAULT_FAIL); (rem ? localStorage : sessionStorage).setItem(VAULT_KEY, normKey(raw)); } catch {}
+      onOk();
+    } catch { noteFail(); vaultForm(el, title, text, onOk, L('Wrong key, or the data could not be loaded.')); }
   });
 }
+
+// ---------- Expenses (#expenses) ----------
+const eur = n => (n < 0 ? '−€' : '€') + Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 async function renderExpenses() {
-  if (!expData) {
-    let saved = null;
-    try { saved = localStorage.getItem(EXP_KEY); } catch {}
-    if (saved) {
-      view.innerHTML = placeholder('Unlocking…');
-      try { expData = await decryptExpenses(saved); } catch { try { localStorage.removeItem(EXP_KEY); } catch {} }
-    }
-  }
+  if (!vaultKey) { view.innerHTML = placeholder(L('Unlocking…')); await tryAutoUnlock(); }
   if (currentTab !== 'expenses') return;
-  if (!expData) return expLock();
+  if (!expData) return vaultForm(view, 'Expenses', L('Enter the access key to see the trip expenses.'), renderExpenses);
+
   const d = expData;
   const count = d.cats.reduce((n, c) => n + c.subs.reduce((m, s) => m + s.items.length, 0), 0);
   const share = x => Math.max(0, Math.round(x / d.total * 100));
@@ -668,11 +782,11 @@ async function renderExpenses() {
     <div class="card"><ul class="muted small">${(d.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul><p class="muted small">Updated ${esc(d.updated)}.</p></div>`;
   $('#expOpen').addEventListener('click', () => view.querySelectorAll('details').forEach(x => { x.open = true; }));
   $('#expClose').addEventListener('click', () => view.querySelectorAll('details').forEach(x => { x.open = false; }));
-  $('#expLockBtn').addEventListener('click', () => { expData = null; try { localStorage.removeItem(EXP_KEY); } catch {} expLock(); });
+  $('#expLockBtn').addEventListener('click', () => { lockVault(); renderExpenses(); });
 }
 
-// ---------- Router (#days, #places, #bookings, #info, #expenses, #print) ----------
-const pages = { days: renderDays, places: renderPlaces, bookings: renderBookings, info: renderInfo, expenses: renderExpenses, print: renderPrint };
+// ---------- Router (#days, #places, #info, #expenses, #print); the Bookings tab was removed after the trip ----------
+const pages = { days: renderDays, places: renderPlaces, info: renderInfo, expenses: renderExpenses, print: renderPrint };
 function route() {
   const tab = pages[location.hash.slice(1)] ? location.hash.slice(1) : 'days';
   currentTab = tab;

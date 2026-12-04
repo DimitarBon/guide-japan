@@ -1,7 +1,7 @@
 // Offline support: every file of the guide is stored on the phone on first visit.
 // Online: fresh files from the network (3 s limit), cache updated. Offline: the stored copy.
 // Generated; the version changes whenever any file changes, so phones pick up updates.
-const VERSION = 'c68d6485ac';
+const VERSION = '45e658bb3d';
 const CACHE = 'japan-guide-' + VERSION;
 const FILES = [
 "./",
@@ -47,6 +47,7 @@ const FILES = [
 "data/days/d13.json",
 "data/expenses.enc.json",
 "data/info.json",
+"data/journal.enc.json",
 "data/places-kyoto.json",
 "data/places-osaka.json",
 "data/places-tokyo.json",
@@ -199,7 +200,6 @@ const FILES = [
 "voice/fbea9c57ba-s.mp3",
 "voice/fbea9c57ba.mp3",
 "voice/fffa4e8956-s.mp3",
-"voice/fffa4e8956.mp3"
 ];
 
 self.addEventListener('install', e => {

@@ -207,3 +207,12 @@ main{max-width:720px;margin:0 auto;padding:0 16px}
 .expform input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:6px 0}
 .experr{color:var(--accent);font-size:14px}
 .tabs a{min-width:0}
+/* Journal */
+.daymode{margin:0 0 12px}
+.jentry h3{font-size:15px;line-height:1.4}
+.jentry p{margin:8px 0 0;line-height:1.5}
+.jrate{font-size:14px}
+.jstars{color:#d99a00;letter-spacing:1px}
+.jmissed,.jplace{padding-left:18px}
+.jmissed li,.jplace li{margin:6px 0;line-height:1.45}
+.vaultform input[type=password]:disabled,.vaultform .btn:disabled{opacity:.5}
