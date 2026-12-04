@@ -215,4 +215,3 @@ main{max-width:720px;margin:0 auto;padding:0 16px}
 .jstars{color:#d99a00;letter-spacing:1px}
 .jmissed,.jplace{padding-left:18px}
 .jmissed li,.jplace li{margin:6px 0;line-height:1.45}
-.vaultform input[type=password]:disabled,.vaultform .btn:disabled{opacity:.5}

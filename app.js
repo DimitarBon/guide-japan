@@ -27,7 +27,7 @@ const BG = {
   'Ticks are saved only in this browser.':'Отметките се пазят само в този браузър.','Info':'Инфо','Tap a section to open it.':'Докосни раздел, за да го отвориш.',
   'Basics':'Основни','Restaurant':'Ресторант','Shops and temples':'Магазини и храмове','Getting around':'Придвижване','Stays and luggage':'Хотели и багаж',  'Japan in general':'Япония като цяло','Tokyo':'Tokyo','Kyoto, Himeji and Uji':'Kyoto, Himeji и Uji','Yoshino':'Yoshino','Osaka and Nara':'Osaka и Nara','🔊 plays the phrase, 🐢 plays it slowly.':'🔊 пуска фразата, 🐢 я пуска бавно.',
   'Access key':'Ключ за достъп','Remember on this phone':'Запомни на този телефон','Unlock':'Отключи','Unlocking…':'Отключване…',
-  'Too many wrong tries. Try again in':'Твърде много грешни опити. Опитай пак след','Wrong key, or the data could not be loaded.':'Грешен ключ или данните не се заредиха.',
+  'Wrong key, or the data could not be loaded.':'Грешен ключ или данните не се заредиха.',
   'Enter the access key to see the trip expenses.':'Въведи ключа, за да видиш разходите.','📋 Plan':'📋 План','Journal':'Дневник','📖 Journal':'📖 Дневник',
   'The journal is private. Enter the access key to read it.':'Дневникът е личен. Въведи ключа, за да го прочетеш.','No journal for this day yet.':'Още няма дневник за този ден.',
   '❌ Not visited from the plan':'❌ Непосетени от плана','Not visited':'Не сме ходили','The full journal is in Bulgarian: switch to БГ.':'Целият дневник е на български: превключи на БГ.',
@@ -233,13 +233,13 @@ function chipBg(d, colors, strong) {
   return `linear-gradient(90deg,${c.map((x, k) => `${x} ${k * w}% ${(k + 1) * w}%`).join(',')})`;
 }
 // ---------- Journal (encrypted, see Private data): per day, keyed by the day file (d03 …) ----------
-let dayMode = null;   // 'plan' or 'journal'; journal by default when a key is saved
+let dayMode = null;   // 'plan' or 'journal'; journal by default (the unlock form shows if locked)
 const mdInline = t => esc(t)
   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => `<a class="map" href="${u}" target="_blank" rel="noopener">${a === 'Map' ? L('Map ↗') : a}</a>`)
   .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
 const stars = r => {
   const n = parseInt(r, 10);
-  if (!(n >= 0 && n <= 5)) return `<span class="jrate">⭐ ${esc(r)}</span>`;
+  if (!(n >= 0 && n <= 5)) return `<span class="jrate">${String(r).includes('⭐') ? '' : '⭐ '}${esc(r)}</span>`;
   const rest = String(r).replace(/^\s*\d\s*\/\s*5\s*,?\s*/, '');
   return `<span class="jrate"><span class="jstars">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span> ${n}/5${rest ? ` <span class="muted">· ${esc(rest)}</span>` : ''}</span>`;
 };
@@ -247,7 +247,7 @@ const stars = r => {
 function jHead(e) {
   const h = e.head, k = h.indexOf(' (');
   const name = k > 0 ? h.slice(0, k) : h, rest = k > 0 ? h.slice(k + 1) : '';
-  const nameHtml = e.code ? `<button class="place" data-code="${esc(e.code)}">${esc(e.code)} <b>${mdInline(name)}</b></button>` : `<b>${mdInline(name)}</b>`;
+  const nameHtml = e.code ? `<button class="place" data-code="${esc(e.code)}">${name.includes(e.code) ? '' : esc(e.code) + ' '}<b>${mdInline(name)}</b></button>` : `<b>${mdInline(name)}</b>`;
   return `${e.extra ? '<span class="badge opt">➕</span> ' : ''}${nameHtml}${rest ? ` <span class="muted small">${mdInline(rest)}</span>` : ''}`;
 }
 function journalHtml(d, j) {
@@ -289,11 +289,7 @@ async function renderDays(keepScroll) {
   const trip = await load('data/trip.json');
   const days = trip?.days || [];
   if (currentDay === null) currentDay = todayIndex(days);
-  if (dayMode === null) {
-    let saved = null;
-    try { saved = localStorage.getItem(VAULT_KEY) || sessionStorage.getItem(VAULT_KEY); } catch {}
-    dayMode = saved || vaultKey ? 'journal' : 'plan';
-  }
+  if (dayMode === null) dayMode = 'journal';
   const chips = days.map((d, i) =>
     `<button class="chip${i === currentDay ? ' on' : ''}" data-day="${i}" style="background:${chipBg(d, trip.colors, i === currentDay)}"><b>${esc(d.chip)}</b>${esc(d.label)}</button>`).join('');
   const toggle = `<div class="seg daymode"><button data-mode="plan" class="${dayMode === 'plan' ? 'on' : ''}">${L('📋 Plan')}</button><button data-mode="journal" class="${dayMode === 'journal' ? 'on' : ''}">${vaultKey ? '📖' : '🔒'} ${L('Journal')}</button></div>`;
@@ -485,7 +481,7 @@ async function drawPlaces(trip) {
   $('#plCount').textContent = `${terms.length ? '' : base.nights + ' · '}${shown.length} ${L('of')} ${entries.length} ${L('places')}`;
   view.querySelectorAll('#plBases .chip').forEach(b => b.classList.toggle('on', !terms.length && b.dataset.base === base.id));
   $('#plList').innerHTML = rows ? `<div class="card plist">${rows}</div>` : placeholder(entries.length ? L('No places match these filters') : 'Places for this base are added in step 6');
-  $('#plList').querySelectorAll('.daylink').forEach(a => a.addEventListener('click', () => { currentDay = +a.dataset.day; focusPlace = a.dataset.code; location.hash = 'days'; }));
+  $('#plList').querySelectorAll('.daylink').forEach(a => a.addEventListener('click', () => { currentDay = +a.dataset.day; focusPlace = a.dataset.code; dayMode = 'plan'; location.hash = 'days'; }));
 }
 // Bookings: data/bookings.json → "booked" / "todo"; sorted by start, grouped and filtered by city
 let bkTab = 'booked', bkCity = 'all';
@@ -690,8 +686,8 @@ async function renderPrint() {
 }
 
 // ---------- Private data (expenses, journal): encrypted with AES-GCM, key from the access key via PBKDF2 ----------
-// Decrypted only in this browser. One key opens both files. After 5 wrong tries the form waits 30 s, doubling each time (max 1 h).
-const VAULT_KEY = 'jp-vault-key', VAULT_FAIL = 'jp-vault-fail';
+// Decrypted only in this browser. One key opens both files.
+const VAULT_KEY = 'jp-vault-key';
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const normKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const keyCache = {};
@@ -713,13 +709,6 @@ async function openVault(raw) {
   const [e, j] = await Promise.all([decryptFile('data/expenses.enc.json', k), decryptFile('data/journal.enc.json', k)]);
   vaultKey = k; expData = e; journal = j;
 }
-const failState = () => { try { return JSON.parse(localStorage.getItem(VAULT_FAIL) || '{}'); } catch { return {}; } };
-const waitLeft = () => Math.max(0, Math.ceil(((failState().until || 0) - Date.now()) / 1000));
-function noteFail() {
-  const f = failState(); f.n = (f.n || 0) + 1;
-  if (f.n >= 5) f.until = Date.now() + Math.min(3600, 30 * 2 ** (f.n - 5)) * 1000;
-  try { localStorage.setItem(VAULT_FAIL, JSON.stringify(f)); } catch {}
-}
 // Opens the vault from a key saved on this phone (Remember) or in this tab's session
 async function tryAutoUnlock() {
   if (vaultKey) return true;
@@ -733,27 +722,23 @@ function lockVault() {
   vaultKey = expData = journal = null;
   try { localStorage.removeItem(VAULT_KEY); sessionStorage.removeItem(VAULT_KEY); } catch {}
 }
-const fmtWait = s => s >= 60 ? `${Math.ceil(s / 60)} min` : `${s} s`;
 // The unlock form, drawn into el; onOk runs after a correct key
 function vaultForm(el, title, text, onOk, msg) {
-  const w = waitLeft();
   el.innerHTML = `<div class="card"><h2>🔒 ${esc(title)}</h2><p class="muted">${esc(text)}</p>
-    <form class="expform vaultform"><input type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="${L('Access key')}" required ${w ? 'disabled' : ''}>
+    <form class="expform vaultform"><input type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="${L('Access key')}" required>
     <label class="check"><input type="checkbox" class="rem"> <span>${L('Remember on this phone')}</span></label>
-    <button class="btn" type="submit" ${w ? 'disabled' : ''}>${L('Unlock')}</button>
-    ${w ? `<p class="experr">${L('Too many wrong tries. Try again in')} ${fmtWait(w)}.</p>` : msg ? `<p class="experr">${esc(msg)}</p>` : ''}</form></div>`;
-  if (w) { setTimeout(() => { if (el.isConnected && !vaultKey) vaultForm(el, title, text, onOk); }, Math.min(w, 60) * 1000); return; }
+    <button class="btn" type="submit">${L('Unlock')}</button>
+    ${msg ? `<p class="experr">${esc(msg)}</p>` : ''}</form></div>`;
   const form = el.querySelector('form');
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (waitLeft()) return vaultForm(el, title, text, onOk);
     const raw = form.querySelector('input[type=password]').value, rem = form.querySelector('.rem').checked;
     form.querySelector('.btn').textContent = L('Unlocking…');
     try {
       await openVault(raw);
-      try { localStorage.removeItem(VAULT_FAIL); (rem ? localStorage : sessionStorage).setItem(VAULT_KEY, normKey(raw)); } catch {}
+      try { localStorage.removeItem('jp-vault-fail'); (rem ? localStorage : sessionStorage).setItem(VAULT_KEY, normKey(raw)); } catch {}
       onOk();
-    } catch { noteFail(); vaultForm(el, title, text, onOk, L('Wrong key, or the data could not be loaded.')); }
+    } catch { vaultForm(el, title, text, onOk, L('Wrong key, or the data could not be loaded.')); }
   });
 }
 

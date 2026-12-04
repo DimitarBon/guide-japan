@@ -1,199 +1,141 @@
 {
-  "title": "Пазар, замък, Tenjinbashi",
-  "pace": "средно",
-  "stay": "Hanastay Aya, Osaka",
-  "trivia": [
-    "adams-anjin",
-    "gracia-mariko",
-    "no-double-dip"
-  ],
-  "items": [
-    {
-      "type": "head",
-      "text": "Сутрин: закуска на пазара"
-    },
-    {
-      "type": "travel",
-      "time": "~08:30",
-      "mode": "🚇",
-      "text": "Yotsubashi Line от Tamade до Daikokuchō (3 спирки), изход 1, 3 мин пеша.",
-      "dur": "~15 мин",
-      "cost": "¥240 на човек",
-      "est": true
-    },
-    {
-      "type": "stop",
-      "time": "09:00",
-      "end": "10:00",
-      "place": "O15",
-      "stay": "1 ч",
-      "text": "Купа с морски дарове в Kizu Uoichi Shokudō или друго заведение на пазара. Само в брой; магазините затварят към 11:00."
-    },
-    {
-      "type": "travel",
-      "mode": "🚇",
-      "text": "Обратно до Tamade.",
-      "dur": "~15 мин",
-      "est": true
-    },
-    {
-      "type": "note",
-      "time": "10:00",
-      "text": "Свободно време в настаняването (~1 ч 15 мин). Само ако е ползван вторият вариант за багажа: вземи куфарите от Nishinari Tamade Post Office (същата пресечка; гише пон–пет 9:00–17:00; паспорт + номер за проследяване).",
-      "status": "todo",
-      "booking": "lug-kyoto-osaka"
-    },
-    {
-      "type": "note",
-      "text": "Същото време, вариант A за Osaka → Haneda (нерешено): Japan Post Airport Yu-Pack в същата поща, вземане от JAL ABC T3 3F в пн, 23-и. Питай там дали пратките могат да чакат на летището до пн, 23-и. След това само багаж за нощувката.",
-      "status": "todo",
-      "booking": "lug-osaka-haneda"
-    },
-    {
-      "type": "head",
-      "text": "Следобед: замъкът"
-    },
-    {
-      "type": "travel",
-      "time": "~11:15",
-      "mode": "🚇",
-      "text": "Yotsubashi Line от Tamade до Yotsubashi, пеша до Shinsaibashi, Nagahori Tsurumi-ryokuchi Line до Morinomiya (Jorudan: 24 мин, ¥290).",
-      "dur": "~25 мин",
-      "cost": "¥290 на човек"
-    },
-    {
-      "type": "meal",
-      "time": "11:40",
-      "end": "12:30",
-      "text": "Обяд близо до Morinomiya, избираш на място.",
-      "stay": "50 мин"
-    },
-    {
-      "type": "travel",
-      "mode": "🚶",
-      "text": "Пеша до мястото на срещата (да се потвърди с асоциацията).",
-      "dur": "~10–15 мин",
-      "est": true
-    },
-    {
-      "type": "stop",
-      "time": "13:00",
-      "end": "14:00",
-      "place": "O1",
-      "stay": "1 ч",
-      "status": "booked",
-      "booking": "o1-castle",
-      "text": "Безплатен гид доброволец, само по двора (чака потвърждение). Вътрешността остава пропусната. Годжоин карта, не 📿 печат."
-    },
-    {
-      "type": "optional",
-      "time": "14:00",
-      "place": "O1a",
-      "stay": "30–45 мин",
-      "text": "Свободно време в двора: Nishinomaru Garden (¥300, последен вход 16:00). Или Toyotomi Stone Wall Museum с билет за кулата (¥1,200)."
-    },
-    {
-      "type": "travel",
-      "mode": "🚶",
-      "text": "От страната на Tamatsukuri на замъка до Osaka Cathedral.",
-      "dur": "~15 мин"
-    },
-    {
-      "type": "stop",
-      "time": "15:00",
-      "end": "15:30",
-      "place": "O14",
-      "stay": "30 мин",
-      "text": "Статуите на Грация и Такаяма Укон; катедралата, ако е отворена."
-    },
-    {
-      "type": "head",
-      "text": "Късен следобед: Tenjinbashi и Umeda"
-    },
-    {
-      "type": "travel",
-      "time": "~15:35",
-      "mode": "🚇",
-      "text": "Пеша до Tanimachi 4-chōme, Tanimachi Line до Minami-morimachi, после 5 мин пеша до Osaka Tenmangū.",
-      "dur": "~25 мин",
-      "est": true
-    },
-    {
-      "type": "stop",
-      "time": "16:00",
-      "end": "16:20",
-      "place": "O21",
-      "stay": "20 мин",
-      "text": "Кафе на щанда до Tenmangu (за вкъщи; часовете не са потвърдени)."
-    },
-    {
-      "type": "stop",
-      "time": "16:30",
-      "end": "17:45",
-      "place": "O3",
-      "stay": "1 ч 15 мин",
-      "text": "Пеша на север по пасажа; хапване."
-    },
-    {
-      "type": "optional",
-      "time": "17:50",
-      "place": "O11",
-      "stay": "30 мин",
-      "text": "Предвоенни улички; повечето кафенета затварят рано."
-    },
-    {
-      "type": "travel",
-      "time": "~18:10",
-      "mode": "🚇",
-      "text": "От Nakazakichō до Higashi-Umeda (Tanimachi Line, 2 мин), после пеша до Umeda Sky (~10 мин).",
-      "dur": "~15 мин",
-      "cost": "¥190 на човек",
-      "est": true
-    },
-    {
-      "type": "stop",
-      "time": "18:15",
-      "end": "19:15",
-      "place": "O8",
-      "stay": "1 ч",
-      "text": "¥2,000; нощна гледка от покрива. Последен вход 22:00."
-    },
-    {
-      "type": "head",
-      "text": "Вечеря"
-    },
-    {
-      "type": "travel",
-      "time": "~19:30",
-      "mode": "🚇",
-      "text": "От Umeda до Dōbutsuen-mae (Midōsuji Line).",
-      "dur": "~15 мин",
-      "cost": "¥240 на човек",
-      "est": true
-    },
-    {
-      "type": "stop",
-      "time": "19:45",
-      "end": "21:00",
-      "place": "O4",
-      "stay": "1 ч 15 мин",
-      "text": "Вечеря с кушикацу. Без второ топване в соса."
-    },
-    {
-      "type": "optional",
-      "place": "O5e",
-      "stay": "1.5–2 ч",
-      "text": "Вместо Shinsekai, решаваш на момента: Kobe говеждо на теппан в LINKS UMEDA, до Umeda Sky (последна поръчка 21:30). Резервирай в Gurunavi.",
-      "status": "todo",
-      "booking": "o5-kobe"
-    },
-    {
-      "type": "travel",
-      "time": "~21:15",
-      "mode": "🚇",
-      "text": "Dōbutsuen-mae → Daikokuchō (Midōsuji) → Tamade (Yotsubashi).",
-      "dur": "~15 мин",
-      "est": true
-    }
-  ]
+ "title": "Пазар, градината на замъка, Tenjinbashi, уагю A5, залез в Umeda",
+ "pace": "средно",
+ "stay": "Hanastay Aya, Osaka",
+ "trivia": [
+  "umeda-lift"
+ ],
+ "items": [
+  {
+   "type": "travel",
+   "time": "~08:15",
+   "mode": "🚇",
+   "text": "Yotsubashi Line Tamade → Daikokuchō, изход 1, 3 мин пеша.",
+   "dur": "~15 мин",
+   "cost": "¥240 на човек",
+   "est": true
+  },
+  {
+   "type": "stop",
+   "time": "08:30",
+   "end": "09:30",
+   "place": "O15",
+   "stay": "1 ч",
+   "text": "Рибна закуска: купа с морски дарове или суши на пазара. Само кеш; много сергии затварят около 11:00."
+  },
+  {
+   "type": "travel",
+   "time": "~09:35",
+   "mode": "🚇",
+   "text": "Метро Daikokuchō → Tanimachi 4-chōme, после ~10 мин пеша.",
+   "dur": "~30 мин",
+   "est": true
+  },
+  {
+   "type": "stop",
+   "time": "10:00",
+   "end": "10:50",
+   "place": "O1a",
+   "stay": "50 мин",
+   "text": "Градината на замъка с гледка към кулата. ¥300; ное–фев 9:00–16:30 (последен вход 16:00), затворено в понеделник."
+  },
+  {
+   "type": "travel",
+   "time": "~11:00",
+   "mode": "🚇",
+   "text": "Tanimachi Line Tanimachi 4-chōme → Minami-morimachi, после 5 мин пеша.",
+   "dur": "~10 мин",
+   "est": true
+  },
+  {
+   "type": "stop",
+   "time": "11:15",
+   "place": "O21",
+   "stay": "15 мин",
+   "text": "Кафе за вкъщи. Osaka Tenmangū е в съседство (9:00–17:00): 📿 печат там.",
+   "stamp": true
+  },
+  {
+   "type": "stop",
+   "time": "11:30",
+   "end": "12:50",
+   "place": "O3",
+   "stay": "1 ч 20 мин",
+   "text": "Пеша на север по покритата улица; само леки закуски."
+  },
+  {
+   "type": "travel",
+   "time": "~13:00",
+   "mode": "🚶",
+   "text": "Пеша до Umeda.",
+   "dur": "~20 мин",
+   "est": true
+  },
+  {
+   "type": "meal",
+   "time": "13:30",
+   "text": "Обяд с уагю A5 (не кобе): избери едно от трите по-долу в деня."
+  },
+  {
+   "type": "optional",
+   "place": "O5f",
+   "stay": "~1 ч",
+   "text": "Якинику: тънки парчета, които печете сами. ~¥6,000–8,000 на човек. Последна поръчка за обяд 14:00."
+  },
+  {
+   "type": "optional",
+   "place": "O5g",
+   "stay": "~1 ч 15 мин",
+   "text": "Тепаняки: дебела пържола, готвена от готвача; избираш разфасовка и грамове. A5 постно 100 г ¥8,580. Последна поръчка 15:00. Не сета Sakura Beef (не е A5)."
+  },
+  {
+   "type": "optional",
+   "place": "O5e",
+   "stay": "~1 ч 15 мин",
+   "text": "Пържола тепаняки. Поискай A5 куроге уагю, не кобе; цена без кобе не намерихме. Обяд до 15:00."
+  },
+  {
+   "type": "stop",
+   "time": "15:00",
+   "end": "16:15",
+   "place": "O11",
+   "stay": "1 ч 15 мин",
+   "text": "Довоенни улички с отворени кафенета; ~10 мин от Umeda."
+  },
+  {
+   "type": "stop",
+   "time": "16:30",
+   "end": "17:30",
+   "place": "O8",
+   "stay": "1 ч",
+   "text": "¥2,000. Залез ~16:55, после светлините на града."
+  },
+  {
+   "type": "travel",
+   "time": "~17:45",
+   "mode": "🚶",
+   "text": "Пеша до Fukushima.",
+   "dur": "~15 мин",
+   "est": true
+  },
+  {
+   "type": "stop",
+   "time": "18:00",
+   "end": "19:45",
+   "place": "O26",
+   "stay": "~1.5 ч",
+   "text": "Вечеря във Fukushima. Предложение за пилешка кожа: O26a Ichiya.",
+   "alt": [
+    "O26a"
+   ]
+  },
+  {
+   "type": "travel",
+   "time": "~19:45",
+   "mode": "🚇",
+   "text": "Пеша до Nishi-Umeda, Yotsubashi Line → Tamade. Вкъщи ~20:30.",
+   "dur": "~30 мин",
+   "est": true
+  }
+ ]
 }

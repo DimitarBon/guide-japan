@@ -1,131 +1,258 @@
 {
-  "title": "По-свободен ден, Gion вечерта",
-  "pace": "спокойно",
-  "stay": "HOTEL TAVINOS Kyoto",
-  "trivia": [
-    "eisai-tea",
-    "maiko-collar"
+ "title": "Арашияма, дзен градина и Gion вечерта",
+ "pace": "натоварено",
+ "stay": "HOTEL TAVINOS Kyoto",
+ "map": {
+  "maps": [
+   {
+    "title": "Разходка в Арашияма, 6:40–10:50 (11:40 с K35, K36)",
+    "file": "maps/d07.svg"
+   }
   ],
-  "items": [
-    {
-      "type": "head",
-      "text": "Сутрин: куфарите, после избираш"
-    },
-    {
-      "type": "note",
-      "time": "09:00",
-      "text": "Куфарите към Osaka. Първи вариант: Yamato Shimogyo Center (Oe-cho 556, Matsubara, Higashitoin-dori; ~1 км), да се задържат в Yamato Namba Station Center, вземане чт, 19-и ~18:30. Втори вариант: Japan Post в Yanagibaba-Matsubara Post Office (гише от 9:00), да се задържат в Nishinari Tamade Post Office, вземане пт, 20-и. Запази малките чанти за Yoshino.",
-      "status": "todo",
-      "booking": "lug-kyoto-osaka"
-    },
-    {
-      "type": "travel",
-      "mode": "🚶",
-      "text": "Пеша на север до Nishiki Market (западния край, Takakura).",
-      "dur": "~15–20 мин",
-      "est": true
-    },
-    {
-      "type": "optional",
-      "time": "09:45",
-      "place": "K31",
-      "stay": "1–1.25 ч",
-      "text": "Най-вероятно. Яж на сергията, откъдето купуваш. Ножове Aritsugu в източния край."
-    },
-    {
-      "type": "optional",
-      "time": "11:15",
-      "place": "K23",
-      "stay": "1 ч",
-      "text": "Най-вероятно, ако е резервирано: споделена обиколка на английски, ~10 мин от Nishiki."
-    },
-    {
-      "type": "optional",
-      "place": "K29",
-      "stay": "45 мин",
-      "text": "Друг вариант за сутринта: къщата на грънчаря, отваря в 10:00 (отворено във вторник), ~15 мин пеша от хотела."
-    },
-    {
-      "type": "meal",
-      "time": "12:30",
-      "end": "13:15",
-      "text": "Обяд близо до Shijō или Gion, избираш на място (хапването в Nishiki може да го замести).",
-      "stay": "45 мин"
-    },
-    {
-      "type": "head",
-      "text": "Следобед: дзен градина и гледка към града"
-    },
-    {
-      "type": "travel",
-      "mode": "🚶",
-      "text": "До Kennin-ji, южния край на Hanamikoji.",
-      "dur": "~10–15 мин",
-      "est": true
-    },
-    {
-      "type": "stop",
-      "time": "13:30",
-      "end": "14:30",
-      "place": "K3",
-      "stay": "1 ч",
-      "stamp": true,
-      "text": "Двата дракона, паравани на боговете на вятъра и гръмотевицата, градина ○△□. ¥800, последен вход 16:00. 📿 печат."
-    },
-    {
-      "type": "travel",
-      "time": "14:30",
-      "mode": "🚕",
-      "text": "Такси нагоре по Higashiyama Driveway до Shōgunzuka (няма автобус в делнични дни).",
-      "dur": "~15 мин",
-      "cost": "~¥1,500",
-      "est": true
-    },
-    {
-      "type": "stop",
-      "time": "14:45",
-      "end": "16:15",
-      "place": "K9",
-      "stay": "1.5 ч",
-      "text": "Площадка над града, залата на Синия Фудо, кленова градина. ¥600, затваря в 17:00 (залезът ~16:50 е малко преди затваряне)."
-    },
-    {
-      "type": "travel",
-      "time": "16:15",
-      "mode": "🚕",
-      "text": "Такси обратно надолу до Gion (помоли на рецепцията да повикат, ако няма чакащо).",
-      "dur": "~15 мин",
-      "est": true
-    },
-    {
-      "type": "note",
-      "text": "Свободно време ~16:30–17:45: хапни нещо или почини (хотелът е на ~20 мин пеша)."
-    },
-    {
-      "type": "head",
-      "text": "Вечер: нощна разходка в Gion (резервирано)"
-    },
-    {
-      "type": "stop",
-      "time": "17:50",
-      "end": "20:00",
-      "place": "K2",
-      "stay": "2 ч",
-      "status": "booked",
-      "booking": "k2-gion",
-      "ref": "GetYourGuide GYG996QHG68N",
-      "text": "Среща в 17:50 при входа на Minamiza Theater. Маршрут: Shirakawa (K2a), светилище Tatsumi, Yasaka Shrine, Ryōzen Kannon, Ninenzaka, Hōkan-ji, Yasui Kompira-gū, Hanamikoji (K2b), Ichiriki-tei (K2c)."
-    },
-    {
-      "type": "optional",
-      "time": "~20:15",
-      "place": "K11",
-      "stay": "1.5 ч",
-      "text": "Вечеря в Pontochō, ~10 мин на запад през реката; през ноември само на закрито, последните поръчки варират."
-    },
-    {
-      "type": "note",
-      "text": "Ранно лягане: ср, 18-и, започва в 5:35 (Fushimi Inari на зазоряване)."
-    }
-  ]
+  "gmaps": "https://www.google.com/maps/dir/?api=1&origin=Hankyu+Arashiyama+Station&destination=Adashino+Nenbutsu-ji&travelmode=walking&waypoints=Togetsukyo+Bridge%7CArashiyama+Bamboo+Forest%7CTenryu-ji+North+Gate%7COkochi+Sanso%7CGio-ji+Kyoto",
+  "after": "После такси до K37 Ryōan-ji (~15–20 мин, 11:10–12:00) и такси обратно до хотела (~25–30 мин).",
+  "after_map": "https://www.google.com/maps/search/?api=1&query=Ryoan-ji"
+ },
+ "trivia": [
+  "bamboo-sound",
+  "eisai-tea",
+  "maiko-collar",
+  "five-hanamachi",
+  "nishiki-jakuchu",
+  "shogunzuka"
+ ],
+ "items": [
+  {
+   "type": "head",
+   "text": "Сутрин: Арашияма преди тълпите (преместено от нд, 15 ное)"
+  },
+  {
+   "type": "note",
+   "time": "06:00",
+   "text": "Тръгване от хотела. Закуска от комбини по пътя."
+  },
+  {
+   "type": "travel",
+   "mode": "🚆",
+   "text": "Пеша до Kyoto-Kawaramachi (~15 мин), Hankyu Kyoto Line до Katsura, смяна за Arashiyama Line до Arashiyama (¥240). Провери делничното разписание.",
+   "dur": "~45 мин от врата до врата",
+   "est": true,
+   "map": "https://www.google.com/maps/search/?api=1&query=Hankyu%20Arashiyama%20Station&query_place_id=ChIJDWyLZ1EHAWARdNvzB02i3Fk"
+  },
+  {
+   "type": "optional",
+   "time": "06:50",
+   "end": "07:00",
+   "place": "K34",
+   "stay": "10 мин",
+   "text": "~7 мин от гарата, по пътя. Точно след изгрева (~6:35). Безплатно."
+  },
+  {
+   "type": "travel",
+   "mode": "🚶",
+   "text": "Togetsukyō → на север до долния край на бамбуковата пътека (ползвай пина „Bamboo path“).",
+   "dur": "~10–12 мин"
+  },
+  {
+   "type": "stop",
+   "time": "07:10",
+   "end": "07:30",
+   "place": "K5a",
+   "stay": "20 мин",
+   "text": "Преди тълпите. Отворено 24 ч, безплатно."
+  },
+  {
+   "type": "stop",
+   "time": "07:30",
+   "end": "08:30",
+   "place": "K14",
+   "stay": "1 ч",
+   "text": "Градината през северната порта на бамбуковата пътека (¥500). Ранно отваряне от 7:30 на 14–30 ное. Залите (+¥300, от 8:30) и Облачният дракон не се събират преди Ōkōchi."
+  },
+  {
+   "type": "optional",
+   "time": "08:30",
+   "end": "09:00",
+   "place": "K25",
+   "stay": "30 мин",
+   "text": "Свободно време преди Ōkōchi да отвори: кратко изкачване до гледката към дефилето."
+  },
+  {
+   "type": "optional",
+   "time": "08:30",
+   "end": "09:00",
+   "place": "K26",
+   "stay": "30 мин",
+   "text": "Или тиха разходка в парка Kameyama (площадката е вътре в него)."
+  },
+  {
+   "type": "optional",
+   "place": "K27",
+   "stay": "45 мин",
+   "text": "Вероятно не: отваря в 9:00 (след прозореца), ~200 стъпала, отвъд реката."
+  },
+  {
+   "type": "optional",
+   "place": "K28",
+   "stay": "1 ч",
+   "text": "Вероятно не: отваря в 9:00, засича се с Ōkōchi; отвъд реката."
+  },
+  {
+   "type": "travel",
+   "mode": "🚶",
+   "text": "Нагоре по горния край на бамбуковата пътека до Ōkōchi Sansō.",
+   "dur": "~5 мин"
+  },
+  {
+   "type": "stop",
+   "time": "09:00",
+   "end": "10:00",
+   "place": "K5b",
+   "stay": "1 ч",
+   "text": "Градината на вилата (¥1,000; пази билета за мачата и сладкиша). Това е закуската преди обиколката. Държим го до 1 ч, за да се съберат K35 и K36."
+  },
+  {
+   "type": "travel",
+   "mode": "🚶",
+   "text": "На север по уличките на Ogura-yama, покрай Jōjakkō-ji и Nison-in, до Giō-ji.",
+   "dur": "~15–20 мин (~1 км)"
+  },
+  {
+   "type": "stop",
+   "time": "10:20",
+   "end": "10:50",
+   "place": "K5c",
+   "stay": "30 мин",
+   "stamp": true,
+   "text": "Мъхова градина (¥300). 📿 печат."
+  },
+  {
+   "type": "optional",
+   "time": "10:55",
+   "end": "11:05",
+   "place": "K35",
+   "stay": "10 мин",
+   "text": "~5 мин на север от Giō-ji. Безплатно. С K35 и K36 останалата част от деня е ~50 мин по-късно и K9 става на косъм."
+  },
+  {
+   "type": "optional",
+   "time": "11:10",
+   "end": "11:40",
+   "place": "K36",
+   "stay": "30 мин",
+   "text": "8000 каменни паметника и малка тиха бамбукова пътека (¥500, 9:00–16:30). После такси до Ryōan-ji."
+  },
+  {
+   "type": "travel",
+   "mode": "🚕",
+   "text": "Такси от Giō-ji (или Adashino) до Ryōan-ji. С трамвай: пеша до Randen Arashiyama, смяна в Katabiranotsuji за Ryōanji (~40 мин с ходенето).",
+   "dur": "~15–20 мин",
+   "est": true,
+   "map": "https://www.google.com/maps/search/?api=1&query=Ryoan-ji"
+  },
+  {
+   "type": "stop",
+   "time": "11:10",
+   "end": "12:00",
+   "place": "K37",
+   "stay": "50 мин",
+   "text": "Каменната градина (¥600, 8:00–17:00). Ако си направил K35 и K36: ~12:00–12:50."
+  },
+  {
+   "type": "travel",
+   "mode": "🚕",
+   "text": "Такси обратно до хотела (Kawaramachi Gojō).",
+   "dur": "~25–30 мин",
+   "est": true
+  },
+  {
+   "type": "meal",
+   "time": "12:30",
+   "end": "13:15",
+   "text": "Обяд около хотела или Gojō, избран на място.",
+   "stay": "45 мин"
+  },
+  {
+   "type": "head",
+   "text": "Следобед: куфарите, дзен градина и гледката над града"
+  },
+  {
+   "type": "note",
+   "time": "13:30",
+   "text": "Куфарите до Осака. Първи вариант: Yamato Shimogyo Center (Oe-cho 556, Matsubara, Higashitoin-dori; ~1 км), задържане в Yamato Namba Station Center, вземане в чт, 19 ное ~18:30. Втори вариант: Japan Post в Yanagibaba-Matsubara Post Office (гише до 17:00), задържане в Nishinari Tamade Post Office, вземане в пт, 20 ное. Остави малките чанти за Йошино. Първо вземи куфарите от хотела.",
+   "status": "todo",
+   "booking": "lug-kyoto-osaka"
+  },
+  {
+   "type": "travel",
+   "mode": "🚶",
+   "text": "До Kennin-ji, южния край на Hanamikoji.",
+   "dur": "~10–15 мин",
+   "est": true
+  },
+  {
+   "type": "stop",
+   "time": "13:45",
+   "end": "14:45",
+   "place": "K3",
+   "stay": "1 ч",
+   "stamp": true,
+   "text": "Двата дракона, паравантите с боговете на вятъра и гръмотевицата, градината ○△□. ¥800, последен вход 16:00. 📿 печат."
+  },
+  {
+   "type": "travel",
+   "time": "14:45",
+   "mode": "🚕",
+   "text": "Такси нагоре по Higashiyama Driveway до Shōgunzuka (в делник няма автобус).",
+   "dur": "~15 мин",
+   "cost": "~¥1,500",
+   "est": true
+  },
+  {
+   "type": "stop",
+   "time": "15:00",
+   "end": "16:30",
+   "place": "K9",
+   "stay": "1.5 ч",
+   "text": "Тераса над града, залата на Синия Фудо, кленова градина. ¥600, затваря в 17:00 (залезът ~16:50 е след затварянето)."
+  },
+  {
+   "type": "travel",
+   "time": "16:30",
+   "mode": "🚕",
+   "text": "Такси обратно надолу до Gion (помоли рецепцията да повика, ако няма чакащо).",
+   "dur": "~15 мин",
+   "est": true
+  },
+  {
+   "type": "note",
+   "text": "Свободно време ~16:45–17:45: закуска или почивка (хотелът е на ~20 мин пеша)."
+  },
+  {
+   "type": "head",
+   "text": "Вечер: нощна разходка в Gion (резервирана)"
+  },
+  {
+   "type": "stop",
+   "time": "17:50",
+   "end": "20:00",
+   "place": "K2",
+   "stay": "2 ч",
+   "status": "booked",
+   "booking": "k2-gion",
+   "ref": "GetYourGuide GYG996QHG68N",
+   "text": "Среща в 17:50 пред входа на театъра Minamiza. Маршрут: Shirakawa (K2a), светилището Tatsumi, Yasaka Shrine, Ryōzen Kannon, Ninenzaka, Hōkan-ji, Yasui Kompira-gū, Hanamikoji (K2b), Ichiriki-tei (K2c)."
+  },
+  {
+   "type": "optional",
+   "time": "~20:15",
+   "place": "K11",
+   "stay": "1.5 ч",
+   "text": "Вечеря в Pontochō, ~10 мин на запад отвъд реката; през ноември само вътре, последните поръчки са различни."
+  },
+  {
+   "type": "note",
+   "text": "Ранно лягане: ср, 18 ное започва в 5:35 (Fushimi Inari по изгрев)."
+  }
+ ]
 }

@@ -1,117 +1,150 @@
 {
-  "title": "От Osaka до Haneda",
-  "pace": "спокойно",
-  "stay": "Kc-III, Ōtorii (near Haneda)",
-  "trivia": [
-    "number-551",
-    "winged-gyoza"
-  ],
-  "items": [
-    {
-      "type": "head",
-      "text": "Сутрин: Osaka"
-    },
-    {
-      "type": "note",
-      "text": "Свободна сутрин в Hanastay Aya: стягане на багажа, последна закуска наблизо. Самостоятелно напускане до 11:00. Затворени в неделя: O16 Usami-tei и O17 Yoshino Sushi.",
-      "status": "booked",
-      "booking": "aya"
-    },
-    {
-      "type": "optional",
-      "time": "10:45",
-      "place": "O11",
-      "stay": "1–1.5 ч",
-      "text": "Само ако е пропуснато в пт, 20-и: тръгни с чантите, шкафчета на Shin-Osaka (~11:30, размерите не са проверени), JR до Osaka (~4 мин). Неделните кафенета отварят ~11:00. Обратно на Shin-Osaka до 13:30."
-    },
-    {
-      "type": "travel",
-      "time": "12:03",
-      "mode": "🚇",
-      "text": "Ако няма сутрешно по избор: Yotsubashi Line от Tamade до Daikokuchō, прекачване на Midōsuji Line до Shin-Osaka (Jorudan 12:03 → 12:32).",
-      "dur": "29 мин",
-      "cost": "¥290 на човек"
-    },
-    {
-      "type": "note",
-      "time": "~12:45",
-      "text": "Shin-Osaka: екибен и напитки; кифличките 551 Hōrai се продават в гарата (9:00–21:30)."
-    },
-    {
-      "type": "head",
-      "text": "Shin-Osaka → Shinagawa → Ōtorii"
-    },
-    {
-      "type": "note",
-      "time": "13:45",
-      "text": "През турникета със smartEX QR билетите; намери перона за Nozomi 416, вагон 14."
-    },
-    {
-      "type": "travel",
-      "time": "14:21",
-      "mode": "🚄",
-      "text": "Nozomi 416 от Shin-Osaka до Shinagawa, вагон 14, места 17-D и 17-E (Fuji вдясно, след ~2 ч).",
-      "dur": "2 ч 22 мин",
-      "status": "booked",
-      "booking": "nozomi-416"
-    },
-    {
-      "type": "travel",
-      "mode": "🚶",
-      "text": "На Shinagawa иди до пероните на Keikyū.",
-      "dur": "~10 мин"
-    },
-    {
-      "type": "travel",
-      "time": "17:00",
-      "mode": "🚆",
-      "text": "Keikyū Rapid-Limited Express от Shinagawa до Keikyū-Kamata (Jorudan). Ако го изпуснеш: JR 16:57 → 17:22, ¥440.",
-      "dur": "6 мин",
-      "cost": "¥230 на човек"
-    },
-    {
-      "type": "travel",
-      "mode": "🚆",
-      "text": "Keikyū Airport Line от Keikyū-Kamata до Ōtorii, после 9 мин пеша до Kc-III.",
-      "dur": "~15 мин",
-      "est": true
-    },
-    {
-      "type": "note",
-      "time": "~17:30",
-      "text": "Самостоятелно настаняване в Kc-III (само 16:00–22:00). Тихи часове 21:00–8:00.",
-      "status": "booked",
-      "booking": "kc3"
-    },
-    {
-      "type": "head",
-      "text": "Вечер: Kamata"
-    },
-    {
-      "type": "travel",
-      "time": "~18:15",
-      "mode": "🚆",
-      "text": "От Ōtorii до Keikyū-Kamata.",
-      "dur": "4 мин"
-    },
-    {
-      "type": "stop",
-      "time": "18:30",
-      "end": "20:00",
-      "place": "H1",
-      "stay": "1.5 ч",
-      "text": "Анексът на Nihao, на 3 мин от източния изход (17:00–22:00). Kangei е другата класика."
-    },
-    {
-      "type": "travel",
-      "time": "~20:15",
-      "mode": "🚆",
-      "text": "Обратно в Ōtorii и Kc-III преди 21:00.",
-      "dur": "~15 мин"
-    },
-    {
-      "type": "note",
-      "text": "Напомняния: куфарите вече пътуват към Haneda (вариантът от бележките за пътуването); само багаж за нощувката. Потвърди терминала на TK8364 (проверен в сб, 21-и, вероятно T2)."
-    }
-  ]
+ "title": "От Осака до Haneda",
+ "pace": "спокойно",
+ "stay": "Kc-III, Ōtorii (до Haneda)",
+ "trivia": [
+  "number-551",
+  "winged-gyoza"
+ ],
+ "items": [
+  {
+   "type": "head",
+   "text": "Сутрин: празникът на пазара в Noda (🧳 = къде са куфарите)"
+  },
+  {
+   "type": "note",
+   "time": "~08:15",
+   "text": "Самонапускане на Hanastay Aya с куфарите. 🧳 с нас. Затворени в неделя: O16 Usami-tei, O17 Yoshino Sushi, Endo Sushi.",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E6%88%90%E5%8C%BA%E7%8E%89%E5%87%BA%E4%B8%AD2-8-16"
+  },
+  {
+   "type": "travel",
+   "time": "~08:20",
+   "mode": "🚇",
+   "text": "Yotsubashi Line Tamade → Nishi-Umeda (без смяна), после пеша до JR Osaka Station. 🧳 с нас.",
+   "dur": "~25 мин",
+   "est": true,
+   "map": "https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E6%88%90%E5%8C%BA%E7%8E%89%E5%87%BA%E4%B8%AD2-8-16&destination=JR%E5%A4%A7%E9%98%AA%E9%A7%85&travelmode=transit"
+  },
+  {
+   "type": "note",
+   "time": "~08:45",
+   "text": "🧳 Шкафчета в JR Osaka Station: най-големият размер, много приемат Suica. Запиши номера на шкафчето и го снимай. Ако куфарът от 150 см не влиза в голямо шкафче: гардероб с персонал в гарата или Crosta Shin-Osaka (отваря в 9:00; тогава ~10 мин закъснение за шоуто).",
+   "map": "https://www.google.com/maps/search/?api=1&query=JR%E5%A4%A7%E9%98%AA%E9%A7%85%20%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%AD%E3%83%83%E3%82%AB%E3%83%BC"
+  },
+  {
+   "type": "travel",
+   "time": "~08:55",
+   "mode": "🚆",
+   "text": "JR Loop Line Osaka → Noda (2 спирки), после пеша до пазара. 🧳 в шкафчето.",
+   "dur": "~20 мин",
+   "est": true,
+   "map": "https://www.google.com/maps/dir/?api=1&origin=JR%E5%A4%A7%E9%98%AA%E9%A7%85&destination=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4%20%E6%9C%AC%E5%A0%B4&travelmode=transit"
+  },
+  {
+   "type": "stop",
+   "time": "09:15",
+   "end": "12:45",
+   "place": "O2",
+   "stay": "3.5 ч",
+   "text": "Празник по случай 95-ата годишнина на пазара (9:00–14:00). Шоу с рязане на риба тон 9:35–10:10 на сцената до общия информационен пункт (総合案内所): бъди там до ~9:20. Тайко 9:00–9:20, ава-одори 10:15–11:00, показни търгове на зеленчуци и морски дарове. Закуска и обяд на сергиите. Само кеш; носи пазарска чанта. 🧳 в шкафчето."
+  },
+  {
+   "type": "travel",
+   "time": "~12:45",
+   "mode": "🚆",
+   "text": "JR Noda → Osaka, вземи куфарите от шкафчето (🧳 пак с нас), после JR Kyoto Line Osaka → Shin-Osaka (4 мин).",
+   "dur": "~40 мин",
+   "est": true,
+   "map": "https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4%20%E6%9C%AC%E5%A0%B4&destination=%E6%96%B0%E5%A4%A7%E9%98%AA%E9%A7%85&travelmode=transit"
+  },
+  {
+   "type": "note",
+   "time": "~13:30",
+   "text": "Shin-Osaka: екибен и напитки; кифличките на 551 Hōrai се продават в гарата (9:00–21:30). 🧳 с нас.",
+   "map": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%A4%A7%E9%98%AA%E9%A7%85"
+  },
+  {
+   "type": "optional",
+   "time": "10:30",
+   "text": "Резервен магазин за ножове, ако в Сакай не стане: Sakai Ichimonji Mitsuhide или Jikko Uranamba, Doguyasuji, Namba (Yotsubashi Line Tamade → Namba ~10 мин). Значи ранно напускане и разнасяне на куфарите.",
+   "map": "https://www.google.com/maps/search/?api=1&query=Sakai%20Ichimonji%20Mitsuhide%20Doguyasuji"
+  },
+  {
+   "type": "head",
+   "text": "Shin-Osaka → Shinagawa → Ōtorii"
+  },
+  {
+   "type": "note",
+   "time": "13:45",
+   "text": "През турникета с QR билетите от smartEX; намери перона за Nozomi 416, вагон 14."
+  },
+  {
+   "type": "travel",
+   "time": "14:21",
+   "mode": "🚄",
+   "text": "Nozomi 416 Shin-Osaka → Shinagawa, вагон 14, места 17-D и 17-E (Фуджи вдясно, след ~2 ч).",
+   "dur": "2 ч 22 мин",
+   "status": "booked",
+   "booking": "nozomi-416"
+  },
+  {
+   "type": "travel",
+   "mode": "🚶",
+   "text": "В Shinagawa пеша до пероните на Keikyū.",
+   "dur": "~10 мин"
+  },
+  {
+   "type": "travel",
+   "time": "17:00",
+   "mode": "🚆",
+   "text": "Keikyū Rapid-Limited Express Shinagawa → Keikyū-Kamata (Jorudan). Ако го изпуснеш: JR 16:57 → 17:22, ¥440.",
+   "dur": "6 мин",
+   "cost": "¥230 на човек"
+  },
+  {
+   "type": "travel",
+   "mode": "🚆",
+   "text": "Keikyū Airport Line Keikyū-Kamata → Ōtorii, после 9 мин пеша до Kc-III.",
+   "dur": "~15 мин",
+   "est": true
+  },
+  {
+   "type": "note",
+   "time": "~17:30",
+   "text": "Самонастаняване в Kc-III (само 16:00–22:00). Тишина 21:00–8:00.",
+   "status": "booked",
+   "booking": "kc3"
+  },
+  {
+   "type": "head",
+   "text": "Вечер: Kamata"
+  },
+  {
+   "type": "travel",
+   "time": "~18:15",
+   "mode": "🚆",
+   "text": "Ōtorii → Keikyū-Kamata.",
+   "dur": "4 мин"
+  },
+  {
+   "type": "stop",
+   "time": "18:30",
+   "end": "20:00",
+   "place": "H1",
+   "stay": "1.5 ч",
+   "text": "Nihao annex, 3 мин от източния изход (17:00–22:00). Kangei е другото класическо място."
+  },
+  {
+   "type": "travel",
+   "time": "~20:15",
+   "mode": "🚆",
+   "text": "Обратно до Ōtorii и Kc-III преди 21:00.",
+   "dur": "~15 мин"
+  },
+  {
+   "type": "note",
+   "text": "Напомняния: ако куфарите са изпратени напред, те пътуват към Haneda и имаме само чанти за нощувка. Потвърди терминала на TK8364 (проверено в съб, 21 ное, вероятно T2)."
+  }
+ ]
 }
