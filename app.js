@@ -26,6 +26,7 @@ const BG = {
   '📅 Dates':'📅 Дати','📍 Address':'📍 Адрес','📞 Phone':'📞 Телефон','🕒 Times':'🕒 Часове','🔖 Booking':'🔖 Резервация','ℹ️ Extra':'ℹ️ Допълнително','🚆 How':'🚆 Как','🧳 Luggage':'🧳 Багаж',
   'Ticks are saved only in this browser.':'Отметките се пазят само в този браузър.','Info':'Инфо','Tap a section to open it.':'Докосни раздел, за да го отвориш.',
   'Basics':'Основни','Restaurant':'Ресторант','Shops and temples':'Магазини и храмове','Getting around':'Придвижване','Stays and luggage':'Хотели и багаж',  'Japan in general':'Япония като цяло','Tokyo':'Tokyo','Kyoto, Himeji and Uji':'Kyoto, Himeji и Uji','Yoshino':'Yoshino','Osaka and Nara':'Osaka и Nara','🔊 plays the phrase, 🐢 plays it slowly.':'🔊 пуска фразата, 🐢 я пуска бавно.',
+  'Expenses':'Разходи','Total':'Общо','Per person':'На човек','Payments':'Плащания','Expand all':'Разгъни всички','Collapse all':'Свий всички','Lock':'Заключи','Updated':'Обновено',
   'Access key':'Ключ за достъп','Remember on this phone':'Запомни на този телефон','Unlock':'Отключи','Unlocking…':'Отключване…',
   'Wrong key, or the data could not be loaded.':'Грешен ключ или данните не се заредиха.',
   'Enter the access key to see the trip expenses.':'Въведи ключа, за да видиш разходите.','📋 Plan':'📋 План','Journal':'Дневник','📖 Journal':'📖 Дневник',
@@ -747,24 +748,26 @@ const eur = n => (n < 0 ? '−€' : '€') + Math.abs(n).toLocaleString('en-GB'
 async function renderExpenses() {
   if (!vaultKey) { view.innerHTML = placeholder(L('Unlocking…')); await tryAutoUnlock(); }
   if (currentTab !== 'expenses') return;
-  if (!expData) return vaultForm(view, 'Expenses', L('Enter the access key to see the trip expenses.'), renderExpenses);
+  if (!expData) return vaultForm(view, L('Expenses'), L('Enter the access key to see the trip expenses.'), renderExpenses);
 
-  const d = expData;
+  const d = expData, bg = lang === 'bg';
+  const tx = (o, k) => (bg && o[k + '_bg']) || o[k];
   const count = d.cats.reduce((n, c) => n + c.subs.reduce((m, s) => m + s.items.length, 0), 0);
   const share = x => Math.max(0, Math.round(x / d.total * 100));
-  const day = s => `${+s.slice(8)} Nov`;
-  const item = i => `<div class="exi"><span class="exd">${day(i.d)}</span><span class="ext">${esc(i.t)}</span><span class="exa">${eur(i.e)}</span></div>`;
-  const sub = s => `<details class="exs"><summary><span>${esc(s.name)} <span class="muted small">· ${s.items.length}</span></span><b class="exa">${eur(s.total)}</b></summary>
-    ${s.note ? `<p class="muted small"><i>${esc(s.note)}</i></p>` : ''}${s.items.map(item).join('')}</details>`;
-  const cat = c => `<details class="card info exc"><summary><span>${c.icon} <b>${esc(c.name)}</b><span class="exbar"><i style="width:${share(c.total)}%"></i></span></span>
+  const day = s => `${+s.slice(8)} ${bg ? 'ное' : 'Nov'}`;
+  const item = i => `<div class="exi"><span class="exd">${day(i.d)}</span><span class="ext">${esc(tx(i, 't'))}</span><span class="exa">${eur(i.e)}</span></div>`;
+  const sub = s => `<details class="exs"><summary><span>${esc(tx(s, 'name'))} <span class="muted small">· ${s.items.length}</span></span><b class="exa">${eur(s.total)}</b></summary>
+    ${s.note ? `<p class="muted small"><i>${esc(tx(s, 'note'))}</i></p>` : ''}${s.items.map(item).join('')}</details>`;
+  const cat = c => `<details class="card info exc"><summary><span>${c.icon} <b>${esc(tx(c, 'name'))}</b><span class="exbar"><i style="width:${share(c.total)}%"></i></span></span>
     <span class="exr"><b>${eur(c.total)}</b><span class="muted small">${share(c.total)}%</span></span></summary>${c.subs.map(sub).join('')}</details>`;
-  view.innerHTML = `<div class="card"><h2>💶 Expenses</h2>
-    <div class="extot"><div><span class="muted small">Total</span><b>${eur(d.total)}</b></div>
-    <div><span class="muted small">Per person</span><b>${eur(d.total / d.people)}</b></div>
-    <div><span class="muted small">Payments</span><b>${count}</b></div></div>
-    <button class="btn ghost" id="expOpen">Expand all</button><button class="btn ghost" id="expClose">Collapse all</button><button class="btn ghost" id="expLockBtn">🔒 Lock</button></div>
+  const notes = (bg && d.notes_bg) || d.notes || [];
+  view.innerHTML = `<div class="card"><h2>💶 ${L('Expenses')}</h2>
+    <div class="extot"><div><span class="muted small">${L('Total')}</span><b>${eur(d.total)}</b></div>
+    <div><span class="muted small">${L('Per person')}</span><b>${eur(d.total / d.people)}</b></div>
+    <div><span class="muted small">${L('Payments')}</span><b>${count}</b></div></div>
+    <button class="btn ghost" id="expOpen">${L('Expand all')}</button><button class="btn ghost" id="expClose">${L('Collapse all')}</button><button class="btn ghost" id="expLockBtn">🔒 ${L('Lock')}</button></div>
     ${d.cats.map(cat).join('')}
-    <div class="card"><ul class="muted small">${(d.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul><p class="muted small">Updated ${esc(d.updated)}.</p></div>`;
+    <div class="card"><ul class="muted small">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul><p class="muted small">${L('Updated')} ${esc(d.updated)}.</p></div>`;
   $('#expOpen').addEventListener('click', () => view.querySelectorAll('details').forEach(x => { x.open = true; }));
   $('#expClose').addEventListener('click', () => view.querySelectorAll('details').forEach(x => { x.open = false; }));
   $('#expLockBtn').addEventListener('click', () => { lockVault(); renderExpenses(); });
